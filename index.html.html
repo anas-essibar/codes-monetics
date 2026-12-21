@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recherche Codes Réponse Monétique</title>
+    <style>
+        /* --- Design Tokens & Theme Variables (Zero External Dependencies) --- */
+        :root {
+            --bg-body: #f1f5f9;
+            --bg-surface: #ffffff;
+            --bg-surface-alt: #f8fafc;
+            --bg-hover: #f1f5f9;
+            --border-color: #e2e8f0;
+            --border-strong: #cbd5e1;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --indigo-600: #4f46e5;
+            --indigo-700: #4338ca;
+            --indigo-50: #eef2ff;
+            --indigo-100: #e0e7ff;
+            --indigo-900: #312e81;
+            --emerald-600: #059669;
+            --emerald-700: #047857;
+            --emerald-500: #10b981;
+            --emerald-50: #ecfdf5;
+            --emerald-100: #d1fae5;
+            --emerald-900: #064e3b;
+            --highlight-bg: #10b981;
+            --highlight-text: #ffffff;
+            --danger-600: #dc2626;
+            --danger-50: #fef2f2;
+            --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+            --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.15);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-full: 9999px;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #0b1120;
+            --bg-surface: #111827;
+            --bg-surface-alt: #1e293b;
+            --bg-hover: #1e293b;
+            --border-color: #334155;
+            --border-strong: #475569;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --indigo-600: #6366f1;
+            --indigo-700: #4f46e5;
+            --indigo-50: rgba(99, 102, 241, 0.16);
+            --indigo-100: rgba(99, 102, 241, 0.28);
+            --indigo-900: #e0e7ff;
+            --emerald-600: #10b981;
+            --emerald-700: #059669;
+            --emerald-50: rgba(16, 185, 129, 0.18);
+            --emerald-100: rgba(16, 185, 129, 0.30);
+            --emerald-900: #a7f3d0;
+            --highlight-bg: #10b981;
+            --highlight-text: #ffffff;
+            --danger-600: #ef4444;
+            --danger-50: rgba(239, 68, 68, 0.15);
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.35);
+            --shadow-md: 0 4px 12px -1px rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 16px 32px -5px rgba(0, 0, 0, 0.65);
+        }
+
+        /* --- Reset & Base --- */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            line-height: 1.5;
+            min-height: 100vh;
+            transition: background-color 0.2s ease, color 0.2s ease;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+            font-size: inherit;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 24px 16px 48px;
+        }
+
+        /* --- Header --- */
+        .app-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, var(--indigo-600), var(--emerald-600));
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 13px;
+            letter-spacing: 0.04em;
+            box-shadow: var(--shadow-sm);
+            flex-shrink: 0;
+        }
+
+        .brand h1 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .brand p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background-color: var(--indigo-600);
+            color: #ffffff;
+        }
+        .btn-primary:hover {
+            background-color: var(--indigo-700);
+        }
+
+        .btn-emerald {
+            background-color: var(--emerald-600);
+            color: #ffffff;
+        }
+        .btn-emerald:hover {
+            background-color: var(--emerald-700);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+            border-color: var(--border-strong);
+        }
+        .btn-secondary:hover {
+            background-color: var(--bg-hover);
+        }
+
+        .btn-ghost {
+            background-color: transparent;
+            color: var(--text-secondary);
+            padding: 6px 8px;
+        }
+        .btn-ghost:hover {
+            background-color: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .btn-icon {
+            padding: 8px;
+            width: 36px;
+            height: 36px;
+        }
+
+        .btn-danger-text {
+            color: var(--danger-600);
+        }
+        .btn-danger-text:hover {
+            background-color: var(--danger-50);
+        }
+
+        /* --- Search Card --- */
+        .search-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 18px;
+        }
+
+        .search-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .search-input-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 14px 12px 42px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-strong);
+            background-color: var(--bg-surface-alt);
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-weight: 500;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--indigo-600);
+            box-shadow: 0 0 0 3px var(--indigo-100);
+            background-color: var(--bg-surface);
+        }
+
+        .search-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .search-buttons .btn {
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+        }
+
+        /* --- Recent History --- */
+        .history-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            font-size: 0.8rem;
+        }
+
+        .history-label {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .history-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .history-chip {
+            padding: 3px 10px;
+            border-radius: var(--radius-full);
+            background-color: var(--bg-surface-alt);
+            border: 1px solid var(--border-color);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .history-chip:hover {
+            background-color: var(--indigo-50);
+            border-color: var(--indigo-600);
+            color: var(--indigo-600);
+        }
+
+        /* --- Source Filter Pills --- */
+        .filters-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border-strong);
+            background-color: var(--bg-surface);
+            color: var(--text-secondary);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .pill:hover {
+            border-color: var(--indigo-600);
+            color: var(--indigo-600);
+        }
+
+        .pill.active {
+            background-color: var(--indigo-600);
+            border-color: var(--indigo-600);
+            color: #ffffff;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .pill-count {
+            font-size: 0.72rem;
+            padding: 1px 6px;
+            border-radius: var(--radius-full);
+            background-color: var(--bg-body);
+            color: var(--text-muted);
+        }
+
+        .pill.active .pill-count {
+            background-color: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+        }
+
+        /* --- Exact Match Highlight Card --- */
+        .exact-match-card {
+            background-color: var(--emerald-50);
+            border: 2px solid var(--emerald-500);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-md);
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .exact-match-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .exact-match-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--emerald-900);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .exact-code-pill {
+            font-family: var(--font-mono);
+            font-size: 1.15rem;
+            font-weight: 800;
+            padding: 2px 10px;
+            border-radius: var(--radius-sm);
+            background-color: var(--emerald-600);
+            color: #ffffff;
+        }
+
+        .exact-items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .exact-item {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--emerald-100);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+        }
+
+        .exact-item-body {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .exact-item-desc {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-top: 4px;
+        }
+
+        .code-explanation {
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+            margin-top: 5px;
+            line-height: 1.45;
+            background-color: var(--bg-surface-alt);
+            border-left: 3px solid var(--emerald-500);
+            padding: 6px 10px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+        }
+
+        .code-explanation strong {
+            color: var(--emerald-700);
+            font-weight: 700;
+        }
+
+        [data-theme="dark"] .code-explanation strong {
+            color: #6ee7b7;
+        }
+
+        .table-desc-title {
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.35;
+        }
+
+        .table-desc-explanation {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 3px;
+            line-height: 1.4;
+        }
+
+        /* --- Badges --- */
+        .source-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 9px;
+            border-radius: var(--radius-full);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+        }
+
+        .src-cb { background-color: #e0e7ff; color: #3730a3; }
+        .src-cetelem { background-color: #fef3c7; color: #92400e; }
+        .src-finaref { background-color: #fae8ff; color: #86198f; }
+        .src-buyster { background-color: #cffafe; color: #155e75; }
+        .src-http { background-color: #e2e8f0; color: #1e293b; }
+        .src-curl { background-color: #ffedd5; color: #9a3412; }
+        .src-remote { background-color: #f3e8ff; color: #6b21a8; }
+        .src-mpi { background-color: #ffe4e6; color: #9f1239; }
+        .src-worldline { background-color: #dbeafe; color: #1e40af; }
+        .src-custom { background-color: #d1fae5; color: #065f46; }
+
+        [data-theme="dark"] .src-cb { background-color: rgba(99, 102, 241, 0.22); color: #c7d2fe; }
+        [data-theme="dark"] .src-cetelem { background-color: rgba(245, 158, 11, 0.22); color: #fde68a; }
+        [data-theme="dark"] .src-finaref { background-color: rgba(217, 70, 239, 0.22); color: #f5d0fe; }
+        [data-theme="dark"] .src-buyster { background-color: rgba(6, 182, 212, 0.22); color: #a5f3fc; }
+        [data-theme="dark"] .src-http { background-color: rgba(148, 163, 184, 0.22); color: #e2e8f0; }
+        [data-theme="dark"] .src-curl { background-color: rgba(249, 115, 22, 0.22); color: #fed7aa; }
+        [data-theme="dark"] .src-remote { background-color: rgba(168, 85, 247, 0.22); color: #e9d5ff; }
+        [data-theme="dark"] .src-mpi { background-color: rgba(244, 63, 94, 0.22); color: #fecdd3; }
+        [data-theme="dark"] .src-worldline { background-color: rgba(59, 130, 246, 0.22); color: #bfdbfe; }
+        [data-theme="dark"] .src-custom { background-color: rgba(16, 185, 129, 0.22); color: #a7f3d0; }
+
+        /* --- Highlight Mark --- */
+        mark.match {
+            background-color: var(--highlight-bg);
+            color: var(--highlight-text);
+            padding: 1px 4px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        /* --- Results Table Card --- */
+        .table-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+
+        .table-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border-color);
+            background-color: var(--bg-surface-alt);
+        }
+
+        .table-header h2 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+        }
+
+        .results-count {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        thead th {
+            padding: 11px 16px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            background-color: var(--bg-surface-alt);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        tbody td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background-color: var(--bg-hover);
+        }
+
+        tbody tr.row-exact {
+            background-color: var(--emerald-50);
+        }
+
+        .code-cell {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            width: 110px;
+        }
+
+        .code-chip {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: var(--radius-sm);
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        tr.row-exact .code-chip {
+            background-color: var(--emerald-600);
+            border-color: var(--emerald-600);
+            color: #ffffff;
+        }
+
+        .actions-cell {
+            text-align: right;
+            white-space: nowrap;
+            width: 110px;
+        }
+
+        /* --- Empty State --- */
+        .empty-state {
+            padding: 48px 20px;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        .empty-state h3 {
+            color: var(--text-primary);
+            font-size: 1rem;
+            margin-bottom: 6px;
+        }
+
+        /* --- Modal --- */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(2px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1000;
+        }
+
+        .modal {
+            width: 100%;
+            max-width: 460px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            animation: fadeIn 0.18s ease-out;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .modal-header h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .modal-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-strong);
+            background-color: var(--bg-surface-alt);
+            color: var(--text-primary);
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--indigo-600);
+            box-shadow: 0 0 0 3px var(--indigo-100);
+            background-color: var(--bg-surface);
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            padding-top: 6px;
+        }
+
+        /* --- Toast --- */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1100;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 16px;
+            border-radius: var(--radius-md);
+            background-color: #0f172a;
+            color: #ffffff;
+            font-size: 0.86rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-lg);
+            animation: fadeIn 0.18s ease-out;
+        }
+
+        [data-theme="dark"] .toast {
+            background-color: var(--emerald-600);
+        }
+
+        /* --- Utilities --- */
+        .hidden {
+            display: none !important;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .container { padding: 16px 12px 36px; }
+            .hide-mobile { display: none; }
+            .search-buttons { width: 100%; }
+            .search-buttons .btn { flex: 1; }
+            thead th, tbody td { padding: 10px 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- En-tête -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-badge">ISO</div>
+                <div>
+                    <h1>Recherche Codes Réponse Monétique</h1>
+                    <p>Base unifiée Paybox &amp; Worldline &bull; 100% hors-ligne &bull; Sans serveur</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button id="btnAddCode" type="button" class="btn btn-primary">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    + Ajouter un code
+                </button>
+                <button id="btnExport" type="button" class="btn btn-secondary" title="Exporter les codes personnalisés en JSON">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Export JSON
+                </button>
+                <button id="btnImport" type="button" class="btn btn-secondary" title="Importer un fichier JSON de codes personnalisés">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    Import JSON
+                </button>
+                <input id="importFileInput" type="file" accept=".json,application/json" class="hidden">
+                <button id="btnTheme" type="button" class="btn btn-secondary" title="Basculer Mode nuit / Mode clair" aria-label="Basculer le thème">
+                    <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg id="iconSun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    <span id="themeLabel">Mode clair</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Zone de Recherche -->
+        <section class="search-card">
+            <div class="search-row">
+                <div class="search-input-wrap">
+                    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input id="searchInput" type="text" class="search-input" autocomplete="off" autofocus
+                        placeholder="Rechercher un code (ex: 121, 51, 14) ou un mot-clé (ex: plafond, fraude, timeout)...">
+                </div>
+                <div class="search-buttons">
+                    <button id="btnPaste" type="button" class="btn btn-emerald">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+                        Coller &amp; Chercher
+                    </button>
+                    <button id="btnClear" type="button" class="btn btn-secondary">
+                        Effacer
+                    </button>
+                </div>
+            </div>
+
+            <div class="history-bar">
+                <span class="history-label">Récent :</span>
+                <div id="historyList" class="history-list"></div>
+            </div>
+        </section>
+
+        <!-- Filtres par source -->
+        <nav id="sourceFilters" class="filters-wrap" aria-label="Filtrer par source"></nav>
+
+        <!-- Carte de correspondance exacte -->
+        <section id="exactMatchCard" class="exact-match-card hidden">
+            <div class="exact-match-header">
+                <div class="exact-match-title">
+                    <span>Correspondance exacte</span>
+                    <span id="exactCodeBadge" class="exact-code-pill"></span>
+                </div>
+                <span id="exactMatchCount" class="results-count" style="color: var(--emerald-900);"></span>
+            </div>
+            <div id="exactItemsList" class="exact-items-list"></div>
+        </section>
+
+        <!-- Tableau des résultats -->
+        <section class="table-card">
+            <div class="table-header">
+                <h2>Dictionnaire des codes réponses</h2>
+                <span id="resultsCount" class="results-count">0 codes</span>
+            </div>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th class="hide-mobile" style="width: 170px;">Source</th>
+                            <th>Signification / Description</th>
+                            <th style="text-align: right;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsBody"></tbody>
+                </table>
+            </div>
+            <div id="emptyState" class="empty-state hidden">
+                <h3>Aucun résultat trouvé</h3>
+                <p>Essayez un autre mot-clé, changez de source ou ajoutez ce code via le bouton <strong>Ajouter un code</strong>.</p>
+            </div>
+        </section>
+
+        <footer class="footer">
+            Les codes personnalisés, l'historique et le thème sont enregistrés localement dans votre navigateur (<code>localStorage</code>).
+        </footer>
+    </div>
+
+    <!-- Modal Ajouter un code -->
+    <div id="addModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Ajouter un code personnalisé</h3>
+                <button id="btnCloseModal" type="button" class="btn btn-ghost btn-icon" aria-label="Fermer">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <form id="addCodeForm" class="modal-body">
+                <div class="form-group">
+                    <label for="inputCode">Code *</label>
+                    <input id="inputCode" type="text" class="form-control" required maxlength="20" placeholder="Ex: 121, 909, ERR_42" style="font-family: var(--font-mono); font-weight: 700;">
+                </div>
+                <div class="form-group">
+                    <label for="inputSource">Source *</label>
+                    <select id="inputSource" class="form-control" required>
+                        <option value="CB/Visa/MC">CB/Visa/MC</option>
+                        <option value="Cetelem">Cetelem</option>
+                        <option value="Finaref">Finaref</option>
+                        <option value="Buyster">Buyster</option>
+                        <option value="HTTP">HTTP</option>
+                        <option value="cURL">cURL</option>
+                        <option value="Remote MPI">Remote MPI</option>
+                        <option value="MPI (3DERROR)">MPI (3DERROR)</option>
+                        <option value="Worldline Gateway">Worldline Gateway</option>
+                        <option value="Interne / Perso" selected>Interne / Perso</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="inputDesc">Signification / Description *</label>
+                    <textarea id="inputDesc" class="form-control" required rows="3" placeholder="Ex: Plafond journalier dépassé (PowerCARD)"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button id="btnCancelModal" type="button" class="btn btn-secondary">Annuler</button>
+                    <button type="submit" class="btn btn-primary">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        <span id="toastText"></span>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const STORAGE_THEME = 'monetique_v2_theme';
+            const STORAGE_HISTORY = 'monetique_v2_history';
+            const STORAGE_CUSTOM = 'monetique_v2_custom_codes';
+
+            const SOURCE_LIST = [
+                'Toutes les sources',
+                'CB/Visa/MC',
+                'Cetelem',
+                'Finaref',
+                'Buyster',
+                'HTTP',
+                'cURL',
+                'Remote MPI',
+                'MPI (3DERROR)',
+                'Worldline Gateway'
+            ];
+
+            // --- Base pré-chargée Paybox & Worldline ---
+            const PRELOADED_CODES = [
+                // PAYBOX - CB/Visa/MC
+                { code: '00', source: 'CB/Visa/MC', description: 'Transaction approuvée ou traitée avec succès' },
+                { code: '01', source: 'CB/Visa/MC', description: "Contacter l'émetteur de carte" },
+                { code: '02', source: 'CB/Visa/MC', description: "Contacter l'émetteur de carte" },
+                { code: '03', source: 'CB/Visa/MC', description: 'Commerçant invalide' },
+                { code: '04', source: 'CB/Visa/MC', description: 'Conserver la carte' },
+                { code: '05', source: 'CB/Visa/MC', description: 'Ne pas honorer' },
+                { code: '07', source: 'CB/Visa/MC', description: 'Conserver la carte, conditions spéciales' },
+                { code: '08', source: 'CB/Visa/MC', description: 'Approuver après identification du porteur' },
+                { code: '12', source: 'CB/Visa/MC', description: 'Transaction invalide' },
+                { code: '13', source: 'CB/Visa/MC', description: 'Montant invalide' },
+                { code: '14', source: 'CB/Visa/MC', description: 'Numéro de porteur invalide' },
+                { code: '15', source: 'CB/Visa/MC', description: 'Émetteur de carte inconnu' },
+                { code: '17', source: 'CB/Visa/MC', description: 'Annulation client' },
+                { code: '19', source: 'CB/Visa/MC', description: 'Répéter la transaction ultérieurement' },
+                { code: '20', source: 'CB/Visa/MC', description: 'Réponse erronée (erreur dans le domaine serveur)' },
+                { code: '24', source: 'CB/Visa/MC', description: 'Mise à jour de fichier non supportée' },
+                { code: '25', source: 'CB/Visa/MC', description: "Impossible de localiser l'enregistrement dans le fichier" },
+                { code: '26', source: 'CB/Visa/MC', description: 'Enregistrement dupliqué, ancien enregistrement remplacé' },
+                { code: '27', source: 'CB/Visa/MC', description: 'Erreur en « edit » sur champ de mise à jour fichier' },
+                { code: '28', source: 'CB/Visa/MC', description: 'Accès interdit au fichier' },
+                { code: '29', source: 'CB/Visa/MC', description: 'Mise à jour de fichier impossible' },
+                { code: '30', source: 'CB/Visa/MC', description: 'Erreur de format' },
+                { code: '31', source: 'CB/Visa/MC', description: "Identifiant de l'organisme acquéreur inconnu" },
+                { code: '33', source: 'CB/Visa/MC', description: 'Carte expirée' },
+                { code: '34', source: 'CB/Visa/MC', description: 'Suspicion de fraude' },
+                { code: '38', source: 'CB/Visa/MC', description: "Nombre d'essais code confidentiel dépassé" },
+                { code: '41', source: 'CB/Visa/MC', description: 'Carte perdue' },
+                { code: '43', source: 'CB/Visa/MC', description: 'Carte volée' },
+                { code: '51', source: 'CB/Visa/MC', description: 'Provision insuffisante ou crédit dépassé' },
+                { code: '54', source: 'CB/Visa/MC', description: 'Date de validité de la carte dépassée' },
+                { code: '55', source: 'CB/Visa/MC', description: 'Code confidentiel erroné' },
+                { code: '56', source: 'CB/Visa/MC', description: 'Carte absente du fichier' },
+                { code: '57', source: 'CB/Visa/MC', description: 'Transaction non permise à ce porteur' },
+                { code: '58', source: 'CB/Visa/MC', description: 'Transaction interdite au terminal' },
+                { code: '59', source: 'CB/Visa/MC', description: 'Suspicion de fraude' },
+                { code: '60', source: 'CB/Visa/MC', description: "L'accepteur de carte doit contacter l'acquéreur" },
+                { code: '61', source: 'CB/Visa/MC', description: 'Dépasse la limite du montant de retrait' },
+                { code: '63', source: 'CB/Visa/MC', description: 'Règles de sécurité non respectées' },
+                { code: '68', source: 'CB/Visa/MC', description: 'Réponse non parvenue ou reçue trop tard' },
+                { code: '75', source: 'CB/Visa/MC', description: "Nombre d'essais code confidentiel dépassé" },
+                { code: '76', source: 'CB/Visa/MC', description: 'Porteur déjà en opposition, ancien enregistrement conservé' },
+                { code: '89', source: 'CB/Visa/MC', description: "Échec de l'authentification" },
+                { code: '90', source: 'CB/Visa/MC', description: 'Arrêt momentané du système' },
+                { code: '91', source: 'CB/Visa/MC', description: 'Émetteur de cartes inaccessible' },
+                { code: '94', source: 'CB/Visa/MC', description: 'Demande dupliquée' },
+                { code: '96', source: 'CB/Visa/MC', description: 'Mauvais fonctionnement du système' },
+                { code: '97', source: 'CB/Visa/MC', description: 'Échéance de la temporisation de surveillance globale' },
+                { code: '98', source: 'CB/Visa/MC', description: 'Serveur inaccessible (positionné sur le serveur)' },
+                { code: '99', source: 'CB/Visa/MC', description: 'Incident domaine initiateur' },
+
+                // PAYBOX - Cetelem/Aurore et Rive Gauche
+                { code: '00', source: 'Cetelem', description: 'Transaction approuvée ou traitée avec succès.' },
+                { code: '01', source: 'Cetelem', description: 'Numéro de commerçant incorrect ou inconnu' },
+                { code: '02', source: 'Cetelem', description: 'Numéro de carte incorrect' },
+                { code: '03', source: 'Cetelem', description: 'Date de naissance ou code secret erronés' },
+                { code: '04', source: 'Cetelem', description: 'Carte non finançable' },
+                { code: '05', source: 'Cetelem', description: 'Problème centre serveur CETELEM' },
+                { code: '06', source: 'Cetelem', description: 'Carte inconnue' },
+                { code: '07', source: 'Cetelem', description: 'Demande de réserve refusée' },
+                { code: '08', source: 'Cetelem', description: 'Carte périmée' },
+                { code: '09', source: 'Cetelem', description: 'Incompatibilité carte/commerçant' },
+                { code: '10', source: 'Cetelem', description: 'Inconnu' },
+                { code: '11', source: 'Cetelem', description: 'Annulé' },
+                { code: '12', source: 'Cetelem', description: 'Code devise incorrect' },
+                { code: '13', source: 'Cetelem', description: "Référence de l'opération non renseignée" },
+                { code: '14', source: 'Cetelem', description: "Montant de l'opération incorrect" },
+                { code: '15', source: 'Cetelem', description: 'Modalité de paiement incorrect' },
+                { code: '16', source: 'Cetelem', description: "Sens de l'opération incorrect" },
+                { code: '17', source: 'Cetelem', description: 'Mode de règlement incorrect' },
+
+                // PAYBOX - Finaref
+                { code: '000', source: 'Finaref', description: 'OK' },
+                { code: '101', source: 'Finaref', description: 'Carte expirée. Porteur en validité dépassée' },
+                { code: '103', source: 'Finaref', description: 'Commerçant inconnu. Identifiant de commerçant incorrect' },
+                { code: '110', source: 'Finaref', description: 'Montant incorrect' },
+                { code: '111', source: 'Finaref', description: 'Compte/porteur inconnu' },
+                { code: '115', source: 'Finaref', description: 'Service non ouvert. Plafond nul. Code fonction/traitement inconnu' },
+                { code: '116', source: 'Finaref', description: 'Provision insuffisante' },
+                { code: '117', source: 'Finaref', description: '1er ou 2ème code faux' },
+                { code: '119', source: 'Finaref', description: 'Compte/Porteur avec statut bloqué. Compte/Porteur avec statut invalide. Carte bloquée' },
+                { code: '121', source: 'Finaref', description: 'Plafond insuffisant' },
+                { code: '125', source: 'Finaref', description: 'Carte non active' },
+                { code: '126', source: 'Finaref', description: 'Code secret absent. Erreur de format de la date de début de contrôle ou des infos de sécurité' },
+                { code: '128', source: 'Finaref', description: "Erreur de contrôle de l'historique des codes faux" },
+                { code: '129', source: 'Finaref', description: 'CVV2 faux' },
+                { code: '183', source: 'Finaref', description: 'Compte / porteur invalide' },
+                { code: '184', source: 'Finaref', description: 'Incohérence de date de validité avec fichier Porteurs en saisie manuelle' },
+                { code: '188', source: 'Finaref', description: 'Mode de saisie invalide. Identification matériel incohérente' },
+                { code: '196', source: 'Finaref', description: "Problème d'accès fichiers" },
+                { code: '206', source: 'Finaref', description: '3ème code secret faux. Compteur de codes faux déjà à 3' },
+                { code: '207', source: 'Finaref', description: 'Porteur en opposition (alors que statut carte=3)' },
+                { code: '208', source: 'Finaref', description: 'Carte non parvenue. Carte volée. Usage abusif. Suspicion de fraude, Carte perdue' },
+                { code: '210', source: 'Finaref', description: 'Incohérence de date de validité avec fichier porteurs en lecture piste ou puce. CVV faux' },
+                { code: '380', source: 'Finaref', description: 'OK avec dépassement' },
+                { code: '381', source: 'Finaref', description: 'OK avec augmentation capital' },
+                { code: '382', source: 'Finaref', description: 'OK NPAI' },
+                { code: '385', source: 'Finaref', description: 'Autorisation partielle' },
+
+                // PAYBOX - Buyster
+                { code: '3', source: 'Buyster', description: 'Destinataire du paiement inconnu' },
+                { code: '5', source: 'Buyster', description: 'Transaction refusée' },
+                { code: '12', source: 'Buyster', description: 'Paramètre invalide' },
+                { code: '17', source: 'Buyster', description: 'Annulation du porteur' },
+                { code: '24', source: 'Buyster', description: 'Opération impossible' },
+                { code: '25', source: 'Buyster', description: 'Transaction inconnue' },
+                { code: '30', source: 'Buyster', description: 'Paramètre obligatoire non rempli' },
+                { code: '34', source: 'Buyster', description: 'Suspicion de fraude' },
+                { code: '40', source: 'Buyster', description: "Vous ne possédez pas les droits pour l'opération demandée" },
+                { code: '63', source: 'Buyster', description: "Paramètres d'authentification marchande invalides" },
+                { code: '75', source: 'Buyster', description: "Nombre d'identifications porteur dépassé (3 tentatives)" },
+                { code: '94', source: 'Buyster', description: 'Référence transaction déjà utilisée' },
+                { code: '99', source: 'Buyster', description: 'Problème technique au niveau du serveur Buyster' },
+
+                // PAYBOX - HTTP
+                { code: '1xx', source: 'HTTP', description: 'Information – Requête reçue, traitement en cours' },
+                { code: '2xx', source: 'HTTP', description: 'La demande a été reçue avec succès, comprise et acceptée' },
+                { code: '3xx', source: 'HTTP', description: 'Redirection' },
+                { code: '4xx', source: 'HTTP', description: 'Erreur de Client – La demande contient une mauvaise syntaxe ou ne peut pas être accomplie' },
+                { code: '5xx', source: 'HTTP', description: 'Erreur de serveur – Le serveur a échoué à accomplir une demande apparemment valable' },
+
+                // PAYBOX - cURL
+                { code: '1', source: 'cURL', description: 'Protocole non supporté' },
+                { code: '2', source: 'cURL', description: "Échec durant la phase d'initialisation" },
+                { code: '3', source: 'cURL', description: 'URL mal formatée' },
+                { code: '4', source: 'cURL', description: 'URL mal formatée' },
+                { code: '5', source: 'cURL', description: 'Résolution du proxy impossible' },
+                { code: '6', source: 'cURL', description: 'Résolution du host impossible' },
+                { code: '7', source: 'cURL', description: 'Connexion impossible avec le host' },
+                { code: '22', source: 'cURL', description: '(HTTP) Page non atteinte' },
+                { code: '34', source: 'cURL', description: '(HTTP) Méthode post en erreur' },
+                { code: '35', source: 'cURL', description: 'Connexion SSL en erreur' },
+                { code: '42', source: 'cURL', description: 'Callback annulée' },
+                { code: '43', source: 'cURL', description: 'Erreur interne' },
+                { code: '44', source: 'cURL', description: 'Erreur interne' },
+                { code: '45', source: 'cURL', description: "Erreur d'interface" },
+                { code: '47', source: 'cURL', description: 'Trop de redirections' },
+                { code: '51', source: 'cURL', description: 'Certificat SSL distant incorrect' },
+                { code: '52', source: 'cURL', description: 'Le serveur ne répond à rien' },
+                { code: '53', source: 'cURL', description: 'Moteur de cryptographie SSL non trouvé' },
+                { code: '54', source: 'cURL', description: "Problème d'initialisation du moteur de cryptographie SSL" },
+                { code: '55', source: 'cURL', description: 'Envoi de données en erreur' },
+                { code: '56', source: 'cURL', description: 'Réception de données en erreur' },
+                { code: '57', source: 'cURL', description: 'Erreur interne' },
+                { code: '58', source: 'cURL', description: 'Problème avec le certificat local' },
+                { code: '59', source: 'cURL', description: "Impossible d'utiliser le chiffrement SSL indiqué" },
+
+                // PAYBOX - Remote MPI
+                { code: '1', source: 'Remote MPI', description: 'Erreur accès au fichier de configuration (interne Paybox)' },
+                { code: '2', source: 'Remote MPI', description: 'Erreur accès au paramètres de connexions à la base de données' },
+                { code: '3', source: 'Remote MPI', description: "Erreur de récupération des variables d'environnement locales" },
+                { code: '4', source: 'Remote MPI', description: "Erreur de récupération du chemin d'accès au MPI (MPI_PATH)" },
+                { code: '5', source: 'Remote MPI', description: 'Erreur de connexion à la base de données' },
+                { code: '6', source: 'Remote MPI', description: 'Erreur de préparation de la recherche du site (fsite)' },
+                { code: '7', source: 'Remote MPI', description: 'Erreur de préparation de la recherche des transaction MPI (TransMPI)' },
+                { code: '101', source: 'Remote MPI', description: 'Erreur absence montant (Amount)' },
+                { code: '102', source: 'Remote MPI', description: 'Erreur absence date expiration (CCExpdate)' },
+                { code: '103', source: 'Remote MPI', description: 'Erreur absence numéro de porteur (CCNumber)' },
+                { code: '104', source: 'Remote MPI', description: 'Erreur absence devise (Currency)' },
+                { code: '105', source: 'Remote MPI', description: 'Erreur absence identifiant marchand (IdMerchant)' },
+                { code: '106', source: 'Remote MPI', description: 'Erreur absence identifiant session marchand (IdSession)' },
+                { code: '107', source: 'Remote MPI', description: 'Erreur absence référence marchand (RefMarchant)' },
+                { code: '108', source: 'Remote MPI', description: 'Erreur absence identifiant transMPI' },
+                { code: '110', source: 'Remote MPI', description: 'Erreur taille numéro de porteur' },
+                { code: '111', source: 'Remote MPI', description: 'Erreur type numéro de porteur' },
+                { code: '112', source: 'Remote MPI', description: 'Erreur type montant' },
+                { code: '113', source: 'Remote MPI', description: 'Erreur taille référence marchand' },
+                { code: '114', source: 'Remote MPI', description: 'Erreur taille date expiration' },
+                { code: '115', source: 'Remote MPI', description: 'Erreur type date expiration' },
+                { code: '116', source: 'Remote MPI', description: 'Erreur valeur date expiration' },
+                { code: '117', source: 'Remote MPI', description: 'Erreur longueur CVV (optionnel)' },
+                { code: '118', source: 'Remote MPI', description: 'Erreur longueur identifiant TransMPI retourné par MPI' },
+                { code: '201', source: 'Remote MPI', description: 'Erreur de recherche du site' },
+                { code: '202', source: 'Remote MPI', description: 'Erreur de recherche dans TransMPI' },
+                { code: '301', source: 'Remote MPI', description: 'Erreur ajout enregistrement TransMPI' },
+                { code: '401', source: 'Remote MPI', description: 'Erreur de taille de la référence marchand reçue du MPI' },
+                { code: '402', source: 'Remote MPI', description: 'Erreur de taille du code erreur du MPI' },
+                { code: '403', source: 'Remote MPI', description: 'Erreur de taille du XID reçu du MPI' },
+                { code: '410', source: 'Remote MPI', description: 'Erreur absence de la référence marchand reçue du MPI' },
+                { code: '411', source: 'Remote MPI', description: 'Erreur de type de la référence marchand' },
+                { code: '412', source: 'Remote MPI', description: 'Erreur de type du code erreur' },
+
+                // PAYBOX - MPI (3DERROR)
+                { code: '0', source: 'MPI (3DERROR)', description: 'No Error' },
+                { code: '100', source: 'MPI (3DERROR)', description: 'AuthReq received is invalid' },
+                { code: '101', source: 'MPI (3DERROR)', description: 'Merchant is not known' },
+                { code: '102', source: 'MPI (3DERROR)', description: 'Merchant is not active' },
+                { code: '103', source: 'MPI (3DERROR)', description: 'invalid referrer' },
+                { code: '104', source: 'MPI (3DERROR)', description: 'An error occured during processing' },
+                { code: '105', source: 'MPI (3DERROR)', description: 'Currency is not supported' },
+                { code: '106', source: 'MPI (3DERROR)', description: 'Transaction not found' },
+                { code: '107', source: 'MPI (3DERROR)', description: 'Brand is not supported' },
+                { code: '108', source: 'MPI (3DERROR)', description: 'The validation post to the merchant failed' },
+                { code: '1300', source: 'MPI (3DERROR)', description: 'the HTTP return code is not found' },
+                { code: '1301', source: 'MPI (3DERROR)', description: 'the HTTP return code is not valid' },
+                { code: '1302', source: 'MPI (3DERROR)', description: 'the received message contains no XML' },
+                { code: '1303', source: 'MPI (3DERROR)', description: 'not possible to import the xml in JDOM' },
+                { code: '1304', source: 'MPI (3DERROR)', description: 'incorrect root element' },
+                { code: '1305', source: 'MPI (3DERROR)', description: 'the element message is not defined' },
+                { code: '1306', source: 'MPI (3DERROR)', description: 'the attibuut id is not defined for' },
+                { code: '1307', source: 'MPI (3DERROR)', description: 'the attibuut id is not defined for Extension' },
+                { code: '1308', source: 'MPI (3DERROR)', description: 'the attibuut id and critical are not defined for Extension' },
+                { code: '1309', source: 'MPI (3DERROR)', description: 'the attibuut critical is not defined for Extension' },
+                { code: '1310', source: 'MPI (3DERROR)', description: 'the element Extension is not correct' },
+                { code: '1311', source: 'MPI (3DERROR)', description: 'the element version is not found' },
+                { code: '1312', source: 'MPI (3DERROR)', description: 'the version of the ThreeDSecureMessage is too old' },
+                { code: '1313', source: 'MPI (3DERROR)', description: 'the attribute critical is defined for Extension with value true' },
+                { code: '1314', source: 'MPI (3DERROR)', description: 'Root element invalid' },
+                { code: '1315', source: 'MPI (3DERROR)', description: 'Message element not found or invalid' },
+                { code: '1330', source: 'MPI (3DERROR)', description: 'CRReq – the element Merchant is not found' },
+                { code: '1331', source: 'MPI (3DERROR)', description: 'CRReq – the element acqBIN is not found' },
+
+                // WORLDLINE - Gateway Responses
+                { code: '14', source: 'Worldline Gateway', description: 'Invalid expiration date' },
+                { code: '16', source: 'Worldline Gateway', description: 'Duplicate Transaction – This transaction has already been approved' },
+                { code: '21', source: 'Worldline Gateway', description: 'Validation is less than the minimum amount' },
+                { code: '22', source: 'Worldline Gateway', description: 'Validation greater than maximum amount' },
+                { code: '26', source: 'Worldline Gateway', description: 'Invalid expiry date' },
+                { code: '49', source: 'Worldline Gateway', description: 'Invalid transaction request string' },
+                { code: '50', source: 'Worldline Gateway', description: 'Invalid transaction type' },
+                { code: '51', source: 'Worldline Gateway', description: 'DECLINE (Restricted Card or IP)' },
+                { code: '52', source: 'Worldline Gateway', description: 'Invalid Card Number' },
+                { code: '53', source: 'Worldline Gateway', description: 'Application Error - Sending Request' },
+                { code: '54', source: 'Worldline Gateway', description: 'Transaction timeout - No available device' },
+                { code: '55', source: 'Worldline Gateway', description: 'Transaction timeout - No transaction Response' },
+                { code: '56', source: 'Worldline Gateway', description: 'Application Error - Retrieving Response' },
+                { code: '59', source: 'Worldline Gateway', description: 'Declined - Operation must be performed by Master Merchant' },
+                { code: '60', source: 'Worldline Gateway', description: 'Declined - Operation restricted through Master Merchant' },
+                { code: '190', source: 'Worldline Gateway', description: 'Unknown transaction response' },
+                { code: '191', source: 'Worldline Gateway', description: 'Invalid Transaction Amount' },
+                { code: '192', source: 'Worldline Gateway', description: 'Transaction cannot be voided after being returned' },
+                { code: '193', source: 'Worldline Gateway', description: 'Amount does not match the transaction you are modifying.' },
+                { code: '194', source: 'Worldline Gateway', description: 'Transaction exceeds return limit.' },
+                { code: '195', source: 'Worldline Gateway', description: 'Invalid adjustment amount.' },
+                { code: '196', source: 'Worldline Gateway', description: 'Original purchase transaction has been voided' },
+                { code: '197', source: 'Worldline Gateway', description: 'Transactions cannot be adjusted to a zero or negative value' },
+                { code: '198', source: 'Worldline Gateway', description: 'Zero value transactions cannot be voided' },
+                { code: '199', source: 'Worldline Gateway', description: 'Credit card does not match original purchase.' },
+                { code: '200', source: 'Worldline Gateway', description: 'Transaction cannot be adjusted' },
+                { code: '201', source: 'Worldline Gateway', description: 'Invalid transaction adjustment ID' },
+                { code: '202', source: 'Worldline Gateway', description: 'Invalid order number' },
+                { code: '203', source: 'Worldline Gateway', description: 'Pre-Authorization already completed' },
+                { code: '204', source: 'Worldline Gateway', description: 'Declined: Use Pre-Auth Completion' },
+                { code: '205', source: 'Worldline Gateway', description: 'Transaction only voidable on the date processed' },
+                { code: '206', source: 'Worldline Gateway', description: 'Account missing terminal id' },
+                { code: '207', source: 'Worldline Gateway', description: 'Invalid merchant id' },
+                { code: '208', source: 'Worldline Gateway', description: 'Completion greater than remaining reserve amount.' },
+                { code: '209', source: 'Worldline Gateway', description: 'Merchant Account Disabled' },
+                { code: '210', source: 'Worldline Gateway', description: 'Merchant Account Closed' },
+                { code: '211', source: 'Worldline Gateway', description: 'Service Unavailable - Please try again later' },
+                { code: '212', source: 'Worldline Gateway', description: 'Service Unavailable - Please try again later' },
+                { code: '214', source: 'Worldline Gateway', description: 'Transaction reversed' },
+                { code: '215', source: 'Worldline Gateway', description: 'Address Validation Failed' },
+                { code: '217', source: 'Worldline Gateway', description: 'DECLINE (Transaction Declined TR)' },
+                { code: '218', source: 'Worldline Gateway', description: 'DECLINE (Transaction Declined AC)' },
+                { code: '297', source: 'Worldline Gateway', description: 'Service Unavailable - Please try again later' },
+                { code: '298', source: 'Worldline Gateway', description: 'Service Unavailable - Please try again later' },
+                { code: '299', source: 'Worldline Gateway', description: 'Service Unavailable - Please try again later' },
+                { code: '300', source: 'Worldline Gateway', description: 'Service Unavailable - Please try again later' },
+                { code: '301', source: 'Worldline Gateway', description: 'Service Unavailable - Please try again later' },
+                { code: '302', source: 'Worldline Gateway', description: 'Service Unavailable - Please try again later' },
+                { code: '303', source: 'Worldline Gateway', description: 'Service Unavailable - Please try again later' },
+                { code: '304', source: 'Worldline Gateway', description: 'Service Unavailable - Please try again later' },
+                { code: '305', source: 'Worldline Gateway', description: 'Service Unavailable - Please try again later' },
+                { code: '306', source: 'Worldline Gateway', description: 'Service Unavailable - Please try again later' },
+                { code: '307', source: 'Worldline Gateway', description: 'Service Unavailable - Please try again later' },
+                { code: '308', source: 'Worldline Gateway', description: 'Service Unavailable - Please try again later' },
+                { code: '309', source: 'Worldline Gateway', description: 'Service Unavailable - Please try again later' },
+                { code: '310', source: 'Worldline Gateway', description: 'Service Unavailable - Please try again later' },
+                { code: '311', source: 'Worldline Gateway', description: '3D Secure Failed' },
+                { code: '312', source: 'Worldline Gateway', description: 'Card type not accepted' },
+                { code: '313', source: 'Worldline Gateway', description: 'DECLINE (Over sales limit)' },
+                { code: '314', source: 'Worldline Gateway', description: 'Missing or invalid payment information - Please validate all required payment information.' },
+                { code: '315', source: 'Worldline Gateway', description: 'CALL HELP DESK (HTTPS Connection Required)' },
+                { code: '316', source: 'Worldline Gateway', description: 'CALL HELP DESK (Invalid transaction validation type)' },
+                { code: '317', source: 'Worldline Gateway', description: 'CALL HELP DESK (Authentication Failed)' },
+                { code: '318', source: 'Worldline Gateway', description: 'CALL HELP DESK (No transaction request data received)' },
+                { code: '319', source: 'Worldline Gateway', description: 'CALL HELP DESK (Transaction Declined - Restricted transaction type)' },
+                { code: '320', source: 'Worldline Gateway', description: 'CALL HELP DESK (Missing errorPage URL)' },
+                { code: '321', source: 'Worldline Gateway', description: 'CALL HELP DESK (Missing or invalid return URL)' },
+                { code: '322', source: 'Worldline Gateway', description: 'CALL HELP DESK (Transaction amount does not match inventory calculation)' },
+                { code: '323', source: 'Worldline Gateway', description: 'CALL HELP DESK (One or more products not found in inventory)' },
+                { code: '324', source: 'Worldline Gateway', description: 'CALL HELP DESK (Invalid product quantity)' },
+                { code: '325', source: 'Worldline Gateway', description: 'File Transfer Approved' },
+                { code: '326', source: 'Worldline Gateway', description: 'Declined - Invalid bank account' },
+                { code: '558', source: 'Worldline Gateway', description: 'Decline' },
+                { code: '559', source: 'Worldline Gateway', description: 'No Transaction Found' },
+                { code: '560', source: 'Worldline Gateway', description: 'Transaction In Process' },
+                { code: '632', source: 'Worldline Gateway', description: 'Decline (Max number of recurring billing accounts reached)' },
+                { code: '674', source: 'Worldline Gateway', description: 'Payment declined' },
+                { code: '681', source: 'Worldline Gateway', description: 'Payment method not accepted on this account' },
+                { code: '682', source: 'Worldline Gateway', description: 'Decline' },
+                { code: '683', source: 'Worldline Gateway', description: 'Declined. Missing or invalid merchant data.' },
+                { code: '760', source: 'Worldline Gateway', description: 'Multiple Transaction Matches Found' },
+                { code: '761', source: 'Worldline Gateway', description: 'Payment Cancelled' },
+                { code: '762', source: 'Worldline Gateway', description: 'Expired session. Transaction not completed in allocated time.' },
+                { code: '788', source: 'Worldline Gateway', description: 'Duplicate Order Number - This order number has already been processed' },
+                { code: '789', source: 'Worldline Gateway', description: 'Card Number Mismatch' },
+                { code: '792', source: 'Worldline Gateway', description: 'Credit card must support 3D Secure VBV or SecureCode' },
+                { code: '793', source: 'Worldline Gateway', description: 'Address validation failed. Transaction reversed.' },
+                { code: '800', source: 'Worldline Gateway', description: 'Invalid customer code (token)' },
+                { code: '801', source: 'Worldline Gateway', description: 'Card number missing for given customer code (token)' },
+                { code: '802', source: 'Worldline Gateway', description: 'Declined HASH EXPIRED' },
+                { code: '804', source: 'Worldline Gateway', description: 'Declined - Entered Information Cannot Be Authenticated' },
+                { code: '807', source: 'Worldline Gateway', description: 'Batch close completed successfully' },
+                { code: '808', source: 'Worldline Gateway', description: 'Batch close failed on all terminals' },
+                { code: '809', source: 'Worldline Gateway', description: 'Batch close on one or more terminals' },
+                { code: '810', source: 'Worldline Gateway', description: 'Batch close failed on store and forward' },
+                { code: '811', source: 'Worldline Gateway', description: 'Insufficient user permission for processing payment transactions' },
+                { code: '812', source: 'Worldline Gateway', description: 'Insufficient user permission for processing refund transactions' },
+                { code: '813', source: 'Worldline Gateway', description: 'User session has expired' },
+                { code: '814', source: 'Worldline Gateway', description: 'User session validation failed' },
+                { code: '815', source: 'Worldline Gateway', description: 'Invalid session source' },
+                { code: '816', source: 'Worldline Gateway', description: 'Card track data cannot be decrypted' },
+                { code: '817', source: 'Worldline Gateway', description: 'Card track data cannot be parsed for card number and expiry' },
+                { code: '818', source: 'Worldline Gateway', description: 'Invalid track format indicator' },
+                { code: '819', source: 'Worldline Gateway', description: 'Missing AVS and CVD data required for Discover transaction' },
+                { code: '820', source: 'Worldline Gateway', description: 'Invalid use of trnAmount field, must pass ordItemPrice with taxes enabled.' },
+                { code: '821', source: 'Worldline Gateway', description: 'Declined (CVD mismatch. Transaction reversed)' },
+                { code: '822', source: 'Worldline Gateway', description: 'Declined (AVS mismatch. Transaction reversed)' },
+                { code: '825', source: 'Worldline Gateway', description: 'Missing or invalid term URL (CALL HELP DESK)' },
+                { code: '827', source: 'Worldline Gateway', description: 'Declined' },
+                { code: '935', source: 'Worldline Gateway', description: 'Adjustment failed, please wait one minute and retry' },
+                { code: '936', source: 'Worldline Gateway', description: 'Declined please try again (Invalid or expired single use token)' },
+                { code: '937', source: 'Worldline Gateway', description: 'Declined please try again (Single use token service unavailable)' },
+                { code: '938', source: 'Worldline Gateway', description: 'Authentication is required to process this transaction' },
+                { code: '940', source: 'Worldline Gateway', description: 'DECLINE (Masterpass account is not enabled)' },
+                { code: '941', source: 'Worldline Gateway', description: 'DECLINE (oauth_verifier is required)' },
+                { code: '942', source: 'Worldline Gateway', description: 'DECLINE (checkout_resource_url is required)' },
+                { code: '944', source: 'Worldline Gateway', description: 'Card entry method not accepted' },
+                { code: '1134', source: 'Worldline Gateway', description: 'Transaction cannot be voided' },
+                { code: '1135', source: 'Worldline Gateway', description: 'Amount in the request does not match the amount in the payment token. (Declined)' }
+            ];
+
+            // --- State ---
+            let activeSource = 'Toutes les sources';
+            let customCodes = loadJSON(STORAGE_CUSTOM, []);
+            let searchHistory = loadJSON(STORAGE_HISTORY, []);
+            let toastTimer = null;
+
+            // --- DOM Refs ---
+            const searchInput = document.getElementById('searchInput');
+            const btnPaste = document.getElementById('btnPaste');
+            const btnClear = document.getElementById('btnClear');
+            const historyList = document.getElementById('historyList');
+            const sourceFilters = document.getElementById('sourceFilters');
+            const exactMatchCard = document.getElementById('exactMatchCard');
+            const exactCodeBadge = document.getElementById('exactCodeBadge');
+            const exactMatchCount = document.getElementById('exactMatchCount');
+            const exactItemsList = document.getElementById('exactItemsList');
+            const resultsBody = document.getElementById('resultsBody');
+            const resultsCount = document.getElementById('resultsCount');
+            const emptyState = document.getElementById('emptyState');
+
+            const btnTheme = document.getElementById('btnTheme');
+            const iconMoon = document.getElementById('iconMoon');
+            const iconSun = document.getElementById('iconSun');
+            const themeLabel = document.getElementById('themeLabel');
+            // --- Dictionnaire d'explications pratiques (en français) ---
+            const EXPLANATIONS = {
+                'CB/Visa/MC:00': "Le paiement a été accepté par la banque du porteur. Aucune action n'est requise.",
+                'CB/Visa/MC:01': "La banque demande une vérification manuelle. Le commerçant ou le porteur doit contacter l'émetteur de la carte.",
+                'CB/Visa/MC:02': "Autorisation refusée en ligne : la banque du porteur demande d'être contactée pour valider la transaction.",
+                'CB/Visa/MC:03': "L'identifiant commerçant est inconnu ou inactif. Vérifier le contrat monétique ou contacter le support acquéreur.",
+                'CB/Visa/MC:04': "Alerte sécurité grave : la banque demande de conserver la carte (si physique) et de refuser la transaction.",
+                'CB/Visa/MC:05': "Refus générique de la banque émettrice sans détail précis (souvent sécurité, solde ou plafond). Le porteur doit contacter sa banque.",
+                'CB/Visa/MC:12': "La transaction comporte un paramètre non autorisé ou incohérent. Vérifier le type d'opération et réessayer.",
+                'CB/Visa/MC:13': "Le montant transmis est invalide (nul, négatif ou mal formaté). Corriger le montant avant de relancer.",
+                'CB/Visa/MC:14': "Le numéro de carte saisi est incorrect ou mal formé. Demander au porteur de vérifier les chiffres de sa carte.",
+                'CB/Visa/MC:15': "L'émetteur (BIN) de la carte n'est pas reconnu. Vérifier la carte ou proposer un autre moyen de paiement.",
+                'CB/Visa/MC:17': "Le client a interrompu ou annulé le paiement de son propre chef. Il peut relancer la commande s'il le souhaite.",
+                'CB/Visa/MC:30': "Le message technique envoyé est mal formaté. Relancer la transaction ou contacter le support technique.",
+                'CB/Visa/MC:33': "La date de validité de la carte est dépassée. Le porteur doit utiliser une nouvelle carte.",
+                'CB/Visa/MC:34': "Le système anti-fraude a bloqué la transaction. Le porteur doit confirmer l'opération auprès de sa banque.",
+                'CB/Visa/MC:41': "La carte a été déclarée perdue et est en opposition. Refuser le paiement et demander un autre moyen.",
+                'CB/Visa/MC:43': "La carte a été déclarée volée et est en opposition. Refuser le paiement immédiatement.",
+                'CB/Visa/MC:51': "Le solde du compte ou le plafond disponible est insuffisant pour couvrir ce montant. Le porteur doit alimenter son compte ou changer de carte.",
+                'CB/Visa/MC:54': "La carte est expirée. Demander au porteur d'utiliser une carte en cours de validité.",
+                'CB/Visa/MC:55': "Le code PIN saisi est incorrect. Le porteur peut réessayer en faisant attention (limite d'essais).",
+                'CB/Visa/MC:57': "Ce type de paiement (ex: en ligne, étranger, retrait) n'est pas autorisé sur cette carte. Le porteur doit activer l'option auprès de sa banque.",
+                'CB/Visa/MC:58': "Le terminal ou le site n'est pas autorisé à effectuer ce type de transaction. Vérifier la configuration du TPE/contrat.",
+                'CB/Visa/MC:59': "Suspicion de fraude détectée par l'émetteur. Demander un autre moyen de paiement ou inviter le porteur à contacter sa banque.",
+                'CB/Visa/MC:61': "Le montant dépasse la limite de retrait ou de paiement autorisée. Le porteur doit contacter sa banque pour relever son plafond.",
+                'CB/Visa/MC:63': "Les contrôles de sécurité (CVV, 3DS, chiffrement) n'ont pas été respectés. Vérifier les données de sécurité saisies.",
+                'CB/Visa/MC:68': "La banque n'a pas répondu dans le délai imparti (timeout). Attendre quelques instants et vérifier le statut avant de relancer.",
+                'CB/Visa/MC:75': "Trop de codes PIN erronés consécutifs : la carte est temporairement ou définitivement bloquée. Contacter la banque.",
+                'CB/Visa/MC:90': "Maintenance ou arrêt temporaire du serveur monétique. Réessayer quelques minutes plus tard.",
+                'CB/Visa/MC:91': "La banque du porteur est temporairement injoignable. Réessayer ultérieurement.",
+                'CB/Visa/MC:94': "Cette même transaction a déjà été envoyée. Vérifier l'historique pour éviter un double débit.",
+                'CB/Visa/MC:96': "Anomalie technique côté serveur ou réseau. Réessayer plus tard ou escalader au support technique.",
+                'CB/Visa/MC:97': "Le délai global d'attente de la réponse a expiré. Vérifier si l'opération est passée avant de relancer.",
+                'CB/Visa/MC:98': "Le serveur d'autorisation distant est inaccessible. Vérifier la connectivité réseau et réessayer.",
+                'Finaref:000': "Transaction Finaref acceptée avec succès. Aucune action requise.",
+                'Finaref:101': "La carte est expirée. Le porteur doit utiliser une carte valide ou contacter son organisme émetteur.",
+                'Finaref:110': "Le montant de la transaction est incorrect ou non conforme aux règles de la carte.",
+                'Finaref:115': "Service non activé sur la carte ou plafond à zéro. Le porteur doit contacter sa banque pour activer l'usage.",
+                'Finaref:116': "Le solde ou la réserve disponible sur le compte est insuffisant pour effectuer ce paiement.",
+                'Finaref:117': "1er ou 2ème essai de code secret erroné. Le porteur peut réessayer avec prudence (blocage au 3ème essai).",
+                'Finaref:119': "Le compte ou la carte est bloqué ou invalide. Le porteur doit contacter sa banque.",
+                'Finaref:121': "Le montant demandé dépasse le plafond de paiement ou de retrait autorisé sur la carte. Le porteur doit contacter sa banque pour relever son plafond ou utiliser une autre carte.",
+                'Finaref:125': "La carte n'est pas encore activée. Le porteur doit l'activer via son application bancaire ou un retrait DAB.",
+                'Finaref:126': "Code secret manquant ou erreur de format des données de sécurité. Vérifier la saisie et relancer.",
+                'Finaref:129': "Le cryptogramme visuel (CVV2 à 3 chiffres au dos de la carte) est incorrect. Vérifier et ressaisir.",
+                'Finaref:206': "3ème code secret faux : la carte est bloquée par sécurité. Le porteur doit contacter son émetteur.",
+                'Finaref:208': "Carte déclarée perdue, volée ou suspectée de fraude. Refuser la transaction.",
+                'Cetelem:00': "Transaction Cetelem approuvée avec succès.",
+                'Cetelem:02': "Le numéro de carte Cetelem saisi est incorrect. Demander au client de vérifier la saisie.",
+                'Cetelem:05': "Incident technique sur le centre serveur Cetelem. Réessayer ultérieurement.",
+                'Cetelem:08': "La carte Cetelem est périmée. Demander un autre moyen de paiement.",
+                'Buyster:5': "Paiement refusé par Buyster. Le client peut réessayer ou utiliser un autre moyen de paiement.",
+                'Buyster:17': "Le porteur a annulé la transaction sur la page Buyster.",
+                'Buyster:75': "Nombre maximum de tentatives d'identification dépassé (3 essais).",
+                'Buyster:94': "Référence déjà utilisée : vérifier le statut de la commande pour éviter un doublon.",
+                'Worldline Gateway:14': "La date d'expiration de la carte est invalide ou dépassée. Vérifier le mois et l'année.",
+                'Worldline Gateway:16': "Transaction en double : un paiement identique a déjà été approuvé. Ne pas relancer pour éviter un double débit.",
+                'Worldline Gateway:51': "Refusé par règle de sécurité (carte ou adresse IP restreinte). Vérifier les filtres anti-fraude.",
+                'Worldline Gateway:52': "Numéro de carte invalide. Demander au porteur de vérifier les chiffres saisis.",
+                'Worldline Gateway:54': "Délai d'attente expiré : aucun équipement disponible. Réessayer quelques instants plus tard.",
+                'Worldline Gateway:55': "Délai d'attente expiré : aucune réponse reçue de l'acquéreur. Vérifier le statut avant de relancer.",
+                'Worldline Gateway:209': "Le compte marchand est désactivé sur la passerelle. Contacter le support Worldline.",
+                'Worldline Gateway:210': "Le compte marchand est clôturé. Contacter le service commercial/acquéreur.",
+                'Worldline Gateway:215': "La vérification d'adresse (AVS) a échoué. Vérifier l'adresse de facturation saisie par le client.",
+                'Worldline Gateway:311': "Échec de l'authentification 3D Secure. Le porteur doit valider le paiement sur son application bancaire ou contacter sa banque.",
+                'Worldline Gateway:313': "Le montant dépasse la limite de vente autorisée. Vérifier les plafonds du compte marchand ou du porteur.",
+                'Worldline Gateway:761': "Le paiement a été annulé avant sa finalisation.",
+                'Worldline Gateway:762': "La session de paiement a expiré. Le client doit recommencer la commande.",
+                'Worldline Gateway:821': "Le code de sécurité CVV/CVD ne correspond pas. Transaction automatiquement annulée.",
+                'Worldline Gateway:822': "L'adresse de facturation (AVS) ne correspond pas. Transaction automatiquement annulée.",
+                'Worldline Gateway:938': "Une authentification forte (3D Secure) est obligatoire pour ce paiement."
+            };
+
+            function getExplanation(item) {
+                const key = `${item.source}:${item.code}`;
+                if (EXPLANATIONS[key]) return EXPLANATIONS[key];
+
+                const desc = (item.description || '').toLowerCase();
+                if (desc.includes('approuv') || desc.includes('succès') || desc.includes('no error') || desc === 'ok') {
+                    return "La transaction ou l'opération s'est déroulée avec succès. Aucune action n'est nécessaire.";
+                }
+                if (desc.includes('plafond') || desc.includes('limit') || desc.includes('provision') || desc.includes('insufficient')) {
+                    return "Le solde ou le plafond autorisé est insuffisant. Le porteur doit contacter sa banque pour relever sa limite ou utiliser une autre carte.";
+                }
+                if (desc.includes('expir') || desc.includes('périm') || desc.includes('validité')) {
+                    return "La date de validité de la carte ou de la session est dépassée. Demander au client de vérifier ou d'utiliser une carte valide.";
+                }
+                if (desc.includes('cvv') || desc.includes('cvd') || desc.includes('code faux') || desc.includes('code secret') || desc.includes('confidentiel')) {
+                    return "Une donnée de sécurité (code PIN ou cryptogramme CVV) est incorrecte ou absente. Vérifier la saisie avec le porteur.";
+                }
+                if (desc.includes('fraude') || desc.includes('opposition') || desc.includes('volée') || desc.includes('perdue')) {
+                    return "Alerte sécurité ou carte en opposition. Refuser la transaction et demander un autre moyen de paiement.";
+                }
+                if (desc.includes('dupli') || desc.includes('double') || desc.includes('déjà')) {
+                    return "Cette demande semble déjà avoir été envoyée ou traitée. Vérifier l'historique avant toute nouvelle tentative.";
+                }
+                if (desc.includes('timeout') || desc.includes('temporis') || desc.includes('trop tard') || desc.includes('inaccessible') || desc.includes('unavailable')) {
+                    return "Problème de délai de réponse ou d'indisponibilité temporaire du serveur. Vérifier le statut de la transaction et réessayer plus tard.";
+                }
+                if (desc.includes('ssl') || desc.includes('certificat') || desc.includes('http') || desc.includes('xml') || desc.includes('curl')) {
+                    return "Erreur technique de communication ou de format entre systèmes. Escalader au support technique si le problème persiste.";
+                }
+                if (desc.includes('annul') || desc.includes('cancel')) {
+                    return "La transaction a été annulée. Le client peut relancer une nouvelle demande s'il le souhaite.";
+                }
+                if (desc.includes('invalide') || desc.includes('incorrect') || desc.includes('invalid') || desc.includes('missing') || desc.includes('absent')) {
+                    return "Une information obligatoire est manquante ou mal renseignée. Vérifier les paramètres transmis avant de réessayer.";
+                }
+                if (item.source === 'HTTP') {
+                    return "Code de statut réseau HTTP indiquant le résultat de la requête web entre le client et le serveur.";
+                }
+                if (item.source === 'cURL') {
+                    return "Erreur de connexion réseau cURL lors de l'appel à l'API de paiement. Vérifier la connectivité, le proxy ou le certificat SSL.";
+                }
+                if (item.source === 'Remote MPI' || item.source === 'MPI (3DERROR)') {
+                    return "Erreur liée à l'authentification 3D Secure (MPI). Vérifier les paramètres envoyés ou réessayer la transaction.";
+                }
+                return `Code retourné par ${item.source} : « ${item.description} ». Vérifier le contexte de la transaction ou contacter le support émetteur/acquéreur si besoin.`;
+            }
+
+            function loadJSON(key, fallback) {
+                try {
+                    const raw = localStorage.getItem(key);
+                    return raw ? JSON.parse(raw) : fallback;
+                } catch (e) {
+                    return fallback;
+                }
+            }
+
+            function saveJSON(key, value) {
+                try {
+                    localStorage.setItem(key, JSON.stringify(value));
+                } catch (e) {
+                    showToast('Erreur de sauvegarde locale');
+                }
+            }
+
+            function showToast(msg) {
+                toastText.textContent = msg;
+                toast.classList.remove('hidden');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+            }
+
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function highlight(text, query) {
+                const safe = escapeHtml(text);
+                if (!query) return safe;
+                const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                return safe.replace(new RegExp(`(${escaped})`, 'gi'), '<mark class="match">$1</mark>');
+            }
+
+            function sourceClass(source) {
+                const map = {
+                    'CB/Visa/MC': 'src-cb',
+                    'Cetelem': 'src-cetelem',
+                    'Finaref': 'src-finaref',
+                    'Buyster': 'src-buyster',
+                    'HTTP': 'src-http',
+                    'cURL': 'src-curl',
+                    'Remote MPI': 'src-remote',
+                    'MPI (3DERROR)': 'src-mpi',
+                    'Worldline Gateway': 'src-worldline'
+                };
+                return map[source] || 'src-custom';
+            }
+
+            function copyToClipboard(text, message) {
+                const fallback = () => {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try {
+                        document.execCommand('copy');
+                        showToast(message || 'Copié !');
+                    } catch (err) {
+                        showToast('Impossible de copier');
+                    }
+                    document.body.removeChild(ta);
+                };
+
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text)
+                        .then(() => showToast(message || 'Copié !'))
+                        .catch(fallback);
+                } else {
+                    fallback();
+                }
+            }
+
+            function getAllCodes() {
+                const builtIn = PRELOADED_CODES.map(item => ({ ...item, isCustom: false }));
+                const custom = customCodes.map((item, idx) => ({ ...item, isCustom: true, customIndex: idx }));
+                return [...custom, ...builtIn];
+            }
+
+            function addHistory(query) {
+                const q = query.trim();
+                if (!q) return;
+                searchHistory = [q, ...searchHistory.filter(item => item.toLowerCase() !== q.toLowerCase())].slice(0, 5);
+                saveJSON(STORAGE_HISTORY, searchHistory);
+                renderHistory();
+            }
+
+            // --- Theme ---
+            function applyTheme(theme) {
+                const dark = theme === 'dark';
+                document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+                iconMoon.classList.toggle('hidden', dark);
+                iconSun.classList.toggle('hidden', !dark);
+                if (themeLabel) {
+                    themeLabel.textContent = dark ? 'Mode clair' : 'Mode nuit';
+                }
+                try {
+                    localStorage.setItem(STORAGE_THEME, dark ? 'dark' : 'light');
+                } catch (e) {}
+            }
+
+            function initTheme() {
+                let saved = null;
+                try { saved = localStorage.getItem(STORAGE_THEME); } catch (e) {}
+                if (saved === 'light') {
+                    applyTheme('light');
+                } else {
+                    // Par défaut : Mode nuit activé pour un confort visuel immédiat
+                    applyTheme('dark');
+                }
+            }
+
+            // --- Renderers ---
+            function renderHistory() {
+                historyList.innerHTML = '';
+                if (!searchHistory.length) {
+                    historyList.innerHTML = '<span style="color: var(--text-muted); font-style: italic;">Aucune recherche récente</span>';
+                    return;
+                }
+                searchHistory.forEach(item => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'history-chip';
+                    btn.textContent = item;
+                    btn.addEventListener('click', () => {
+                        searchInput.value = item;
+                        renderResults();
+                        searchInput.focus();
+                    });
+                    historyList.appendChild(btn);
+                });
+            }
+
+            function renderFilters() {
+                const all = getAllCodes();
+                sourceFilters.innerHTML = '';
+
+                SOURCE_LIST.forEach(source => {
+                    const count = source === 'Toutes les sources'
+                        ? all.length
+                        : all.filter(item => item.source === source).length;
+
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = `pill${activeSource === source ? ' active' : ''}`;
+                    btn.innerHTML = `<span>${escapeHtml(source)}</span><span class="pill-count">${count}</span>`;
+                    btn.addEventListener('click', () => {
+                        activeSource = source;
+                        renderFilters();
+                        renderResults();
+                    });
+                    sourceFilters.appendChild(btn);
+                });
+            }
+
+            function renderResults() {
+                const rawQuery = searchInput.value.trim();
+                const queryLower = rawQuery.toLowerCase();
+                const all = getAllCodes();
+
+                // Priorité d'affichage pour la réponse unique (codes bancaires avant techniques)
+                const SOURCE_PRIORITY = {
+                    'Interne / Perso': 0,
+                    'CB/Visa/MC': 1,
+                    'Finaref': 2,
+                    'Cetelem': 3,
+                    'Buyster': 4,
+                    'Worldline Gateway': 5,
+                    'Remote MPI': 6,
+                    'MPI (3DERROR)': 7,
+                    'HTTP': 8,
+                    'cURL': 9
+                };
+
+                // Exact matches across ALL sources (respecting active source filter if selected)
+                const exactMatchesAll = rawQuery
+                    ? all.filter(item =>
+                        item.code.toLowerCase() === queryLower &&
+                        (activeSource === 'Toutes les sources' || item.source === activeSource)
+                    ).sort((a, b) => {
+                        if (a.isCustom !== b.isCustom) return a.isCustom ? -1 : 1;
+                        const pa = SOURCE_PRIORITY[a.source] ?? 99;
+                        const pb = SOURCE_PRIORITY[b.source] ?? 99;
+                        return pa - pb;
+                    })
+                    : [];
+
+                // On n'affiche qu'UNE SEULE réponse principale dans la carte
+                const exactMatches = exactMatchesAll.length > 0 ? [exactMatchesAll[0]] : [];
+
+                if (exactMatches.length > 0) {
+                    exactCodeBadge.textContent = exactMatches[0].code;
+                    exactMatchCount.textContent = '1 réponse principale';
+                    exactItemsList.innerHTML = '';
+
+                    const item = exactMatches[0];
+                    const explanation = getExplanation(item);
+                    const div = document.createElement('div');
+                    div.className = 'exact-item';
+                    div.innerHTML = `
+                        <div class="exact-item-body">
+                            <span class="source-badge ${sourceClass(item.source)}">${escapeHtml(item.source)}</span>
+                            ${item.isCustom ? '<span class="source-badge src-custom" style="margin-left:4px;">Perso</span>' : ''}
+                            <div class="exact-item-desc">${escapeHtml(item.description)}</div>
+                            <div class="code-explanation"><strong>Explication :</strong> ${escapeHtml(explanation)}</div>
+                        </div>
+                        <button type="button" class="btn btn-emerald">Copier</button>
+                    `;
+                    div.querySelector('button').addEventListener('click', () => {
+                        copyToClipboard(
+                            `[${item.source}] Code ${item.code} : ${item.description}\nExplication : ${explanation}`,
+                            `Code ${item.code} + explication copiés !`
+                        );
+                    });
+                    exactItemsList.appendChild(div);
+                    exactMatchCard.classList.remove('hidden');
+                } else {
+                    exactMatchCard.classList.add('hidden');
+                }
+
+                // Filtered list for table
+                let filtered = all.filter(item => {
+                    if (activeSource !== 'Toutes les sources' && item.source !== activeSource) {
+                        return false;
+                    }
+                    if (!queryLower) return true;
+                    return item.code.toLowerCase().includes(queryLower) ||
+                           item.description.toLowerCase().includes(queryLower) ||
+                           item.source.toLowerCase().includes(queryLower);
+                });
+
+                // Éviter la confusion : si correspondance exacte sous "Toutes les sources",
+                // on n'affiche que la réponse principale dans le tableau (les autres sources restent accessibles via les filtres)
+                if (activeSource === 'Toutes les sources' && exactMatches.length > 0) {
+                    filtered = [exactMatches[0]];
+                }
+
+                resultsCount.textContent = `${filtered.length} code${filtered.length > 1 ? 's' : ''}`;
+                resultsBody.innerHTML = '';
+
+                if (filtered.length === 0) {
+                    emptyState.classList.remove('hidden');
+                    return;
+                }
+                emptyState.classList.add('hidden');
+
+                const fragment = document.createDocumentFragment();
+                filtered.forEach(item => {
+                    const isExact = rawQuery && item.code.toLowerCase() === queryLower;
+                    const explanation = getExplanation(item);
+                    const tr = document.createElement('tr');
+                    if (isExact) tr.className = 'row-exact';
+
+                    tr.innerHTML = `
+                        <td class="code-cell">
+                            <span class="code-chip">${highlight(item.code, rawQuery)}</span>
+                        </td>
+                        <td class="hide-mobile">
+                            <span class="source-badge ${sourceClass(item.source)}">${escapeHtml(item.source)}</span>
+                            ${item.isCustom ? '<span class="source-badge src-custom" style="margin-top:4px;">Perso</span>' : ''}
+                        </td>
+                        <td>
+                            <div class="table-desc-title">${highlight(item.description, rawQuery)}</div>
+                            <div class="table-desc-explanation">${escapeHtml(explanation)}</div>
+                        </td>
+                        <td class="actions-cell">
+                            <button type="button" class="btn btn-ghost btn-icon" data-act="copy" title="Copier code + explication">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            </button>
+                            ${item.isCustom ? `
+                            <button type="button" class="btn btn-ghost btn-icon btn-danger-text" data-act="delete" title="Supprimer ce code personnalisé">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                            </button>` : ''}
+                        </td>
+                    `;
+
+                    tr.querySelector('[data-act="copy"]').addEventListener('click', () => {
+                        copyToClipboard(
+                            `[${item.source}] Code ${item.code} : ${item.description}\nExplication : ${explanation}`,
+                            `Code ${item.code} + explication copiés !`
+                        );
+                    });
+
+                    const delBtn = tr.querySelector('[data-act="delete"]');
+                    if (delBtn) {
+                        delBtn.addEventListener('click', () => {
+                            customCodes.splice(item.customIndex, 1);
+                            saveJSON(STORAGE_CUSTOM, customCodes);
+                            renderFilters();
+                            renderResults();
+                            showToast(`Code personnalisé "${item.code}" supprimé`);
+                        });
+                    }
+
+                    fragment.appendChild(tr);
+                });
+
+                resultsBody.appendChild(fragment);
+            }
+
+            // --- Modal ---
+            function openModal() {
+                addModal.classList.remove('hidden');
+                inputCode.focus();
+            }
+
+            function closeModal() {
+                addModal.classList.add('hidden');
+                addCodeForm.reset();
+            }
+
+            // --- Events ---
+            searchInput.addEventListener('input', renderResults);
+
+            searchInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && searchInput.value.trim()) {
+                    addHistory(searchInput.value);
+                } else if (e.key === 'Escape') {
+                    searchInput.value = '';
+                    renderResults();
+                }
+            });
+
+            btnPaste.addEventListener('click', async () => {
+                try {
+                    const text = await navigator.clipboard.readText();
+                    if (text && text.trim()) {
+                        searchInput.value = text.trim();
+                        addHistory(text.trim());
+                        renderResults();
+                        showToast(`Recherche : "${text.trim()}"`);
+                    } else {
+                        showToast('Le presse-papiers est vide');
+                    }
+                } catch (err) {
+                    searchInput.focus();
+                    showToast('Appuyez sur Ctrl+V dans la barre de recherche');
+                }
+            });
+
+            btnClear.addEventListener('click', () => {
+                searchInput.value = '';
+                renderResults();
+                searchInput.focus();
+            });
+
+            btnTheme.addEventListener('click', () => {
+                const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                applyTheme(isDark ? 'light' : 'dark');
+            });
+
+            btnAddCode.addEventListener('click', openModal);
+            btnCloseModal.addEventListener('click', closeModal);
+            btnCancelModal.addEventListener('click', closeModal);
+            addModal.addEventListener('click', (e) => {
+                if (e.target === addModal) closeModal();
+            });
+
+            addCodeForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const code = inputCode.value.trim();
+                const source = inputSource.value;
+                const description = inputDesc.value.trim();
+                if (!code || !description) return;
+
+                customCodes.unshift({ code, source, description });
+                saveJSON(STORAGE_CUSTOM, customCodes);
+                closeModal();
+                searchInput.value = code;
+                activeSource = 'Toutes les sources';
+                addHistory(code);
+                renderFilters();
+                renderResults();
+                showToast(`Code ${code} ajouté (${source})`);
+            });
+
+            // Export JSON
+            btnExport.addEventListener('click', () => {
+                if (customCodes.length === 0) {
+                    showToast('Aucun code personnalisé à exporter');
+                    return;
+                }
+                const blob = new Blob([JSON.stringify(customCodes, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'codes_monetiques_perso.json';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast(`${customCodes.length} code(s) exporté(s)`);
+            });
+
+            // Import JSON
+            btnImport.addEventListener('click', () => importFileInput.click());
+            importFileInput.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    try {
+                        const parsed = JSON.parse(String(reader.result));
+                        if (!Array.isArray(parsed)) throw new Error('Format invalide');
+                        const valid = parsed.filter(item => item && item.code && item.description).map(item => ({
+                            code: String(item.code).trim(),
+                            source: item.source ? String(item.source).trim() : 'Interne / Perso',
+                            description: String(item.description).trim()
+                        }));
+                        if (valid.length === 0) {
+                            showToast('Aucun code valide dans le fichier');
+                            return;
+                        }
+                        customCodes = [...valid, ...customCodes];
+                        saveJSON(STORAGE_CUSTOM, customCodes);
+                        renderFilters();
+                        renderResults();
+                        showToast(`${valid.length} code(s) importé(s) avec succès`);
+                    } catch (err) {
+                        showToast('Fichier JSON invalide');
+                    } finally {
+                        importFileInput.value = '';
+                    }
+                };
+                reader.readAsText(file);
+            });
+
+            // Init
+            initTheme();
+            renderHistory();
+            renderFilters();
+            renderResults();
+            searchInput.focus();
+        })();
+    </script>
+</body>
+</html>
